@@ -118,7 +118,7 @@ return head('Summary & Details','home')+`<div class="doc">${docH('Complete Summa
 async function pdf(){const el=document.querySelector('.doc'),C=window.Capacitor;
 if(!el)return;if(!(C&&C.isNativePlatform&&C.isNativePlatform())||!window.html2pdf)return window.print();
 const r0=document.documentElement,old=r0.dataset.theme;r0.dataset.theme='light';el.style.background='#fff';
-try{toast('Preparing PDF...');const d=await html2pdf().set({margin:8,image:{type:'jpeg',quality:.8},html2canvas:{scale:1.5},jsPDF:{unit:'mm',format:'a4'}}).from(el).outputPdf('datauristring');
+try{toast('Preparing PDF...');window.scrollTo(0,0);await new Promise(r=>setTimeout(r,300));const d=await html2pdf().set({margin:8,image:{type:'jpeg',quality:.8},html2canvas:{scale:1.5,scrollX:0,scrollY:0,windowWidth:el.scrollWidth,backgroundColor:'#ffffff'},pagebreak:{mode:['css','legacy'],avoid:['.blk','tr','.dh']},jsPDF:{unit:'mm',format:'a4'}}).from(el).outputPdf('datauristring');
 const n='Utopia_'+Date.now()+'.pdf',P=C.Plugins,w=await P.Filesystem.writeFile({path:n,data:d.split(',')[1],directory:'CACHE'});
 await P.Share.share({title:n,url:w.uri})}catch(e){toast('PDF failed')}
 el.style.background='';if(old)r0.dataset.theme=old;else delete r0.dataset.theme}

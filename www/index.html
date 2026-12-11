@@ -56,8 +56,8 @@ function login(){return `<div class="lg">${logo(96)}<h1>UTOPIA INDUSTRIES (PVT) 
 function doLogin(){$('u').value.trim()&&$('pw').value==='utopia123'?go('home'):toast('Wrong username or password')}
 function home(){const t=[['📋','Spot Check','sc'],['🔍','Internal Audit','au'],['🎓','Training & Awareness','tr'],['📑','Summary & Details','sum'],['📊','Dashboard','dash']];
 return `<div class="dh" style="margin-top:14px">${logo(44)}<div><b>UTOPIA INDUSTRIES (PVT) LTD.</b><span class="m">System and Compliance Department</span></div></div><div class="tiles">${t.map(a=>`<button class="tile" onclick="go('${a[2]}')"><span>${a[0]}</span>${a[1]}</button>`).join('')}</div><button class="btn sec" style="margin-top:20px" onclick="go('login')">Logout</button>`}
-const MN={sc:['Spot Check',[['📝 New Spot Check','newF("sc")'],['📋 Spot Check Data / Summary',"go('scD')"],['📊 Dashboard',"go('scB')"]]],au:['Internal Audit',[['📝 New Audit','newF("au")'],['📋 Audit Data / Summary',"go('auD')"],['🛠 Audit Findings & CAPA',"go('auC')"],['📊 Dashboard',"go('auB')"]]],tr:['Training & Awareness',[['📝 New Training','newF("tr")'],['📋 Training Data / Summary',"go('trD')"],['📊 Dashboard',"go('trB')"]]]};
-const menu=k=>head(MN[k][0],'home')+MN[k][1].map(a=>`<button class="mn" onclick='${a[1]}'>${a[0]}</button>`).join('');
+const MN={sc:['Spot Check',[['📝 New Spot Check',"newF('sc')"],['📋 Spot Check Data / Summary',"go('scD')"],['📊 Dashboard',"go('scB')"]]],au:['Internal Audit',[['📝 New Audit',"newF('au')"],['📋 Audit Data / Summary',"go('auD')"],['🛠 Audit Findings & CAPA',"go('auC')"],['📊 Dashboard',"go('auB')"]]],tr:['Training & Awareness',[['📝 New Training',"newF('tr')"],['📋 Training Data / Summary',"go('trD')"],['📊 Dashboard',"go('trB')"]]]};
+const menu=k=>head(MN[k][0],'home')+MN[k][1].map(a=>`<button class="mn" onclick="${a[1]}">${a[0]}</button>`).join('');
 /* FORMS */
 const blank={sc:()=>({art:'',model:'',sku:'',country:'',st:'Pass',rem:'',ph:[]}),au:()=>({desc:'',sev:'Minor',loc:'',person:'',rc:'',ca:'',resp:'',target:'',cs:'Open',ph:[]})};
 function newF(t){const b={id:Date.now(),status:'draft',date:today(),site:'',dept:''};

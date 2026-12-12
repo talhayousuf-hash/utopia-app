@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <title>Utopia Compliance App</title>
 <meta name="claude:search" content="Mobile compliance app for Utopia Industries System and Compliance Department. Login, then spot check, internal audit with findings and CAPA, training and awareness, summary reports and dashboards with photos and printable reports. Works like a field audit checklist app.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f2f5f9;--c:#fff;--t:#1b2430;--m:#5d6b7c;--p:#0b5ea8;--b:#d5dce5;--ok:#1e8e4e;--bad:#c62828;--wr:#e69500;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f2f5f9;--c:#fff;--t:#1b2430;--m:#5d6b7c;--p:#60a5fa;--b:#d5dce5;--ok:#34d399;--bad:#f87171;--wr:#fb923c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151c;--c:#1a222c;--t:#e7ecf2;--m:#9aa8b8;--p:#5aa6ee;--b:#2b3644}}
 :root[data-theme=dark]{--bg:#10151c;--c:#1a222c;--t:#e7ecf2;--m:#9aa8b8;--p:#5aa6ee;--b:#2b3644}
 *{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--t);font:15px system-ui,Segoe UI,Roboto,sans-serif;padding:0 12px 24px;max-width:760px;margin:auto}
@@ -35,26 +35,54 @@ textarea{min-height:60px}
 
 body{background:var(--bg)}
 .card{box-shadow:0 2px 10px #0b2a4a14;border-radius:14px}
-.btn{background:linear-gradient(135deg,#0b5ea8,#1b86d6);box-shadow:0 3px 8px #0b5ea84d;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn{background:linear-gradient(135deg,#60a5fa,#1b86d6);box-shadow:0 3px 8px #60a5fa4d;display:flex;align-items:center;justify-content:center;gap:8px}
 .btn.sec{background:transparent;box-shadow:none}.btn.bad{background:var(--bad)}
 input:focus,select:focus,textarea:focus{outline:2px solid #1b86d680;border-color:var(--p)}
 svg{flex:none}
-.top{background:linear-gradient(135deg,#0a3d73,#0b5ea8);color:#fff;margin:0 -12px 10px;padding:12px 14px;box-shadow:0 2px 8px #0003}
+.top{background:linear-gradient(135deg,#0a3d73,#60a5fa);color:#fff;margin:0 -12px 10px;padding:12px 14px;box-shadow:0 2px 8px #0003}
 .top b{font-size:17px}.top button{background:#ffffff26;border:0;color:#fff;display:flex;align-items:center;justify-content:center}
-.hero{background:linear-gradient(135deg,#0a3d73,#0b5ea8 60%,#1b86d6);margin:0 -12px;padding:26px 16px 52px;border-radius:0 0 30px 30px;color:#fff;text-align:center}
+.hero{background:linear-gradient(135deg,#0a3d73,#60a5fa 60%,#1b86d6);margin:0 -12px;padding:26px 16px 52px;border-radius:0 0 30px 30px;color:#fff;text-align:center}
 .hero h2{font-size:17px;margin:12px 0 2px}.hero p{margin:0;color:#cfe3f6;font-size:13px}
 .tiles{margin-top:-28px;position:relative}.tile{display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 3px 12px #0b2a4a1a;padding:20px 8px}
 .tile i{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center}.tile:last-child{grid-column:1/-1}
 .mn{display:flex;align-items:center;gap:14px;box-shadow:0 2px 10px #0b2a4a14}.mn i{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}.mn span{flex:1}.mn>svg{color:var(--m)}
 .lo{margin-top:22px;border-color:var(--b);color:var(--m)}
 .by{display:block;text-align:center;color:var(--m);font-size:11px;margin-top:26px}
-body.lgn{background:radial-gradient(circle at 85% 8%,#1b86d655,transparent 40%),radial-gradient(circle at 10% 95%,#ffffff1a,transparent 35%),linear-gradient(160deg,#08305c,#0b5ea8 60%,#1b86d6)}
+body.lgn{background:radial-gradient(circle at 85% 8%,#1b86d655,transparent 40%),radial-gradient(circle at 10% 95%,#ffffff1a,transparent 35%),linear-gradient(160deg,#08305c,#60a5fa 60%,#1b86d6)}
 .lg{display:flex;flex-direction:column;min-height:calc(100vh - 24px);min-height:calc(100dvh - 24px);padding-top:34px}
 .lg h1{color:#fff;font-size:20px;margin:16px 0 4px}.lgn .lg h3{color:#cfe3f6;font-weight:500;margin:0}
 .lgc{margin-top:26px;padding:18px;box-shadow:0 10px 30px #0006}.lgn .by{margin-top:auto;padding-top:24px;color:#ffffffb3}
 .inp{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--b);border-radius:10px;padding:0 10px;margin-top:3px;color:var(--m)}.inp input{border:0;margin:0;background:transparent;outline:0}
 .kp div{border-top:3px solid var(--p)}
-@media print{.np,.top{display:none!important}:root,:root:not([data-theme=light]){--bg:#fff;--c:#fff;--t:#000;--b:#999;--m:#333}body{max-width:none;padding:0}.card{border:0}}
+.dn{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.lgd{font-size:13px;margin:5px 0}.lgd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.sec{border-left:5px solid;padding-left:8px}.doc .card{break-inside:avoid}
+
+:root[data-theme=dark]{--bg:#090d14;--c:#111827;--t:#eef2f8;--m:#8e9bb0;--p:#e2b250;--b:#232d42;--ok:#34d399;--bad:#f87171;--wr:#fb923c}
+body{background:radial-gradient(900px 500px at 85% -10%,#e2b25018,transparent 60%),radial-gradient(700px 500px at -10% 45%,#60a5fa14,transparent 60%),var(--bg);background-attachment:fixed}
+.card{background:var(--c);border:1px solid var(--b);box-shadow:0 6px 20px #0004;border-radius:16px}
+.btn{background:linear-gradient(135deg,#f3c969,#c9922e);color:#1b1405;box-shadow:0 4px 14px #e2b25040;border-radius:12px}
+.btn.sec{background:transparent;color:var(--p);border:1.5px solid var(--p);box-shadow:none}.btn.bad{background:linear-gradient(135deg,#f87171,#dc2626);color:#fff}
+button:active{transform:scale(.97)}
+input,select,textarea{background:var(--bg);color:var(--t);border-color:var(--b)}
+input:focus,select:focus,textarea:focus{outline:2px solid #e2b25080;border-color:var(--p)}
+.top{background:#0b1019ee;backdrop-filter:blur(10px);border-bottom:1px solid #e2b25040;box-shadow:0 4px 18px #0008}
+.top b{color:var(--t)}.top button{background:#e2b25022;color:var(--p)}
+.hero{background:radial-gradient(circle at 50% 0%,#e2b2503a,transparent 62%),linear-gradient(165deg,#12203a,#0a0f1a);border-bottom:1px solid #e2b25040;border-radius:0 0 34px 34px;padding:30px 16px 62px}
+.hero h2{color:#fff;letter-spacing:.4px}.hero p{color:var(--p);letter-spacing:1.5px;text-transform:uppercase;font-size:11px}
+.hero img,.lg img{box-shadow:0 0 0 2px #e2b25066,0 10px 34px #e2b25030}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:-36px;position:relative}.st div{background:var(--c);border:1px solid #e2b25033;border-radius:14px;padding:10px 2px;text-align:center;box-shadow:0 8px 20px #0008}.st b{display:block;font-size:21px;color:var(--p)}.st span{font-size:10px;color:var(--m)}
+.tiles{margin-top:14px}.tile{background:linear-gradient(150deg,#1a2338,#0f1523);border:1px solid #ffffff14;border-radius:20px;color:var(--t);box-shadow:0 8px 24px #0007;padding:22px 8px}
+.tile i{width:64px;height:64px;border-radius:20px;color:#fff;box-shadow:0 8px 22px var(--g)}
+.mn{background:linear-gradient(150deg,#1a2338,#0f1523);border:1px solid #ffffff14;border-radius:18px;color:var(--t);box-shadow:0 6px 18px #0006}
+.mn i{width:50px;height:50px;border-radius:16px;color:#fff;box-shadow:0 6px 16px var(--g)}.mn>svg{color:var(--p)}
+.lo{border-color:#ffffff22;color:var(--m)}.by{color:#8e9bb0}
+body.lgn{background:radial-gradient(520px 420px at 50% 0%,#e2b25034,transparent 70%),radial-gradient(500px 420px at 100% 100%,#60a5fa22,transparent 70%),#080b12}
+.lg h1{color:#fff}.lgn .lg h3{color:var(--p);letter-spacing:1.2px;text-transform:uppercase;font-size:12px}
+.lgc{background:#111827d9;border:1px solid #e2b25033;box-shadow:0 14px 40px #000a}.lgn .by{color:#ffffff90}
+.inp{background:var(--bg);border-color:var(--b);color:var(--m)}
+.kp div{background:var(--c);border:1px solid var(--b);border-top:3px solid var(--p);box-shadow:0 4px 14px #0004}
+.br em{color:#06111f;font-weight:700}.tag{background:var(--b);color:var(--t)}.tag.s{background:var(--ok);color:#052e1d}
+.dh{border-bottom-color:var(--p)}
+@media print{.kp b{color:#000!important}body{background:#fff!important}.tag.s{color:#fff}.np,.top{display:none!important}:root,:root:not([data-theme=light]){--bg:#fff;--c:#fff;--t:#000;--b:#999;--m:#333}body{max-width:none;padding:0}.card{border:0}}
 </style><script src="html2pdf.bundle.min.js"></script></head><body>
 <div id="app"></div><div id="toast"></div>
 <div id="ask"><div><p id="askm"></p><div class="row"><button class="btn sec" onclick="ask0()">Cancel</button><button class="btn bad" onclick="askF();ask0()">Delete</button></div></div></div>
@@ -76,15 +104,16 @@ const S=x=>x.status=='submitted',P=i=>i<0?F.ph:F.items[i].ph;
 let H=[];
 function go(v,x,r){if(v!=V){if(r){if(H.length&&H[H.length-1][0]==v)H.pop()}else H.push([V,ctx]);FL={}}V=v;ctx=x||{};render();scrollTo(0,0)}
 function back(b){if(H.length){const h=H.pop();V=h[0];ctx=h[1];FL={};render();scrollTo(0,0)}else go(b)}
-function render(){document.body.className=V=='login'?'lgn':'';$('app').innerHTML=({login,home,sc:()=>menu('sc'),au:()=>menu('au'),tr:()=>menu('tr'),scF:form,auF:form,trF:form,scD:()=>L('sc'),auD:()=>L('au'),trD:()=>L('tr'),auC:capa,scB:dsc,auB:dau,trB:dtr,dash,sum,rep})[V]()}
+function render(){document.body.className=V=='login'?'lgn':'';$('app').innerHTML=({login,home,sc:()=>menu('sc'),au:()=>menu('au'),tr:()=>menu('tr'),scF:form,auF:form,trF:form,scD:()=>L('sc'),auD:()=>L('au'),trD:()=>L('tr'),auC:capa,capaF,scB:dsc,auB:dau,trB:dtr,dash,sum,rep})[V]()}
 /* LOGIN + HOME */
 function login(){return `<div class="lg"><div style="text-align:center">${logo(80)}<h1>UTOPIA INDUSTRIES (PVT) LTD.</h1><h3>System and Compliance Department</h3></div><div class="card lgc"><label>Username<div class="inp">${ic('user',18)}<input id="u" placeholder="Enter username" autocomplete="username"></div></label><label>Password<div class="inp">${ic('lock',18)}<input id="pw" type="password" placeholder="Enter password" onkeydown="if(event.key=='Enter')doLogin()"><button type="button" id="eye" onclick="tp()" aria-label="Show password" style="background:none;border:0;color:inherit;padding:10px 2px;display:flex">${ic('eye',20)}</button></div></label><button class="btn" onclick="doLogin()">Login</button></div><small class="by">Designed By Talha Yousuf</small></div>`}
 function doLogin(){if($('u').value.trim()&&$('pw').value==='utopia123'){go('home');H=[]}else toast('Wrong username or password')}
 function tp(){const i=$('pw'),h=i.type=='password';i.type=h?'text':'password';$('eye').innerHTML=ic(h?'eyeoff':'eye',20)}
-function home(){const t=[['clip','Spot Check','sc','#0e8f8a'],['search','Internal Audit','au','#0b5ea8'],['book','Training & Awareness','tr','#6a4bb5'],['file','Summary & Details','sum','#e07a1f'],['chart','Dashboard','dash','#1e8e4e']];
-return `<div class="hero">${logo(64)}<h2>UTOPIA INDUSTRIES (PVT) LTD.</h2><p>System and Compliance Department</p></div><div class="tiles">${t.map(a=>`<button class="tile" onclick="go('${a[2]}')"><i style="background:${a[3]}22;color:${a[3]}">${ic(a[0],30)}</i>${a[1]}</button>`).join('')}</div><button class="btn sec lo" onclick="go('login');H=[]">${ic('out',18)} Logout</button><small class="by">Designed By Talha Yousuf</small>`}
-const MN={sc:['Spot Check','#0e8f8a',[['New Spot Check',"newF('sc')",'plus'],['Spot Check Data / Summary',"go('scD')",'list'],['Dashboard',"go('scB')",'chart']]],au:['Internal Audit','#0b5ea8',[['New Audit',"newF('au')",'plus'],['Audit Data / Summary',"go('auD')",'list'],['Audit Findings & CAPA',"go('auC')",'tool'],['Dashboard',"go('auB')",'chart']]],tr:['Training & Awareness','#6a4bb5',[['New Training',"newF('tr')",'plus'],['Training Data / Summary',"go('trD')",'list'],['Dashboard',"go('trB')",'chart']]]};
-const menu=k=>head(MN[k][0],'home')+MN[k][2].map(a=>`<button class="mn" onclick="${a[1]}"><i style="background:${MN[k][1]}22;color:${MN[k][1]}">${ic(a[2],24)}</i><span>${a[0]}</span>${ic('next',18)}</button>`).join('');
+function home(){const t=[['clip','Spot Check','sc','#2dd4bf'],['search','Internal Audit','au','#60a5fa'],['book','Training & Awareness','tr','#a78bfa'],['file','Summary & Details','sum','#fb923c'],['chart','Dashboard','dash','#34d399']];
+const o=DB.au.filter(S).reduce((n,a)=>n+a.items.filter(f=>f.cs!='Closed').length,0),q=[['Spot checks',DB.sc.filter(S).length],['Audits',DB.au.filter(S).length],['Open CAPA',o],['Trainings',DB.tr.filter(S).length]];
+return `<div class="hero">${logo(64)}<h2>UTOPIA INDUSTRIES (PVT) LTD.</h2><p>System and Compliance Department</p></div><div class="st">${q.map(a=>`<div><b>${a[1]}</b><span>${a[0]}</span></div>`).join('')}</div><div class="tiles">${t.map(a=>`<button class="tile" onclick="go('${a[2]}')"><i style="background:linear-gradient(135deg,${a[3]},${a[3]}88);--g:${a[3]}66">${ic(a[0],30)}</i>${a[1]}</button>`).join('')}</div><button class="btn sec lo" onclick="go('login');H=[]">${ic('out',18)} Logout</button><small class="by">Designed By Talha Yousuf</small>`}
+const MN={sc:['Spot Check','#2dd4bf',[['New Spot Check',"newF('sc')",'plus'],['Spot Check Data / Summary',"go('scD')",'list'],['Dashboard',"go('scB')",'chart']]],au:['Internal Audit','#60a5fa',[['New Audit',"newF('au')",'plus'],['Audit Data / Summary',"go('auD')",'list'],['Audit Findings & CAPA',"go('auC')",'tool'],['Dashboard',"go('auB')",'chart']]],tr:['Training & Awareness','#a78bfa',[['New Training',"newF('tr')",'plus'],['Training Data / Summary',"go('trD')",'list'],['Dashboard',"go('trB')",'chart']]]};
+const menu=k=>head(MN[k][0],'home')+MN[k][2].map(a=>`<button class="mn" onclick="${a[1]}"><i style="background:linear-gradient(135deg,${MN[k][1]},${MN[k][1]}88);--g:${MN[k][1]}66">${ic(a[2],24)}</i><span>${a[0]}</span>${ic('next',18)}</button>`).join('');
 /* FORMS */
 const blank={sc:()=>({art:'',model:'',sku:'',country:'',st:'Pass',rem:'',ph:[]}),au:()=>({desc:'',sev:'Minor',loc:'',person:'',rc:'',ca:'',resp:'',target:'',cs:'Open',ph:[]})};
 function newF(t){const b={id:Date.now(),status:'draft',date:today(),site:'',dept:''};
@@ -102,7 +131,7 @@ const rmP=(i,j)=>{P(i).splice(j,1);render()},addIt=()=>{F.items.push(blank[V.sli
 const xb=i=>`<button class="x" onclick="delIt(${i})">✕</button>`;
 function form(){const t=V.slice(0,2),ed=DB[t].some(x=>x.id==F.id);let h='';
 if(t=='sc')h=head((ed?'Edit':'New')+' Spot Check','sc')+`<div class="card">${fld('Date','date',null,'date')+fld('Site','site')+fld('Department','dept')+fld('Department HOD','hod')+fld('Spot check performed by','by')}</div>`+F.items.map((a,i)=>`<div class="card"><div class="row"><b>Article ${i+1}</b>${xb(i)}</div>${fld('Article','art',i)+fld('Model','model',i)+fld('SKU','sku',i)+fld('Country / Region','country',i)+fld('Status','st',i,0,['Pass','Fail'])+fld('Remarks','rem',i,'ta')+ph(i)}</div>`).join('')+`<button class="btn sec" onclick="addIt()">+ Add Article</button>`;
-if(t=='au')h=head((ed?'Edit':'New')+' Audit','au')+`<div class="card">${fld('Audit No.','no')+fld('Date','date',null,'date')+fld('Site','site')+fld('Department','dept')+fld('Auditor name','auditor')+fld('Auditee name','auditee')+fld('Department Head','hod')+fld('Concern person','person')}</div>`+F.items.map((a,i)=>`<div class="card"><div class="row"><b>Non-Conformity ${pad(i+1)}</b>${xb(i)}</div>${fld('Finding description','desc',i,'ta')+fld('Severity','sev',i,0,['Minor','Major','Critical'])+fld('Location','loc',i)+fld('Concern person / department','person',i)+fld('Root cause','rc',i,'ta')+fld('Corrective action','ca',i,'ta')+fld('Responsible person','resp',i)+fld('Target date','target',i,'date')+fld('CAPA status','cs',i,0,['Open','Closed'])+ph(i)}</div>`).join('')+`<button class="btn sec" onclick="addIt()">+ Add More Finding</button>`;
+if(t=='au')h=head((ed?'Edit':'New')+' Audit','au')+`<div class="card">${fld('Audit No.','no')+fld('Date','date',null,'date')+fld('Site','site')+fld('Department','dept')+fld('Auditor name','auditor')+fld('Auditee name','auditee')+fld('Department Head','hod')+fld('Concern person','person')}</div>`+F.items.map((a,i)=>`<div class="card"><div class="row"><b>Non-Conformity ${pad(i+1)}</b>${xb(i)}</div>${fld('Finding description','desc',i,'ta')+fld('Severity','sev',i,0,['Minor','Major','Critical'])+fld('Location','loc',i)+fld('Concern person / department','person',i)+ph(i)}</div>`).join('')+`<button class="btn sec" onclick="addIt()">+ Add More Finding</button>`;
 if(t=='tr')h=head((ed?'Edit':'New')+' Training','tr')+`<div class="card">${fld('Training No.','no')+fld('Date','date',null,'date')+fld('Site','site')+fld('Department','dept')+fld('Training content','content',null,'ta')+fld('Trainer name','trainer')+fld('Total participants','part',null,'number')+fld('Start time','from',null,'time')+fld('End time','to',null,'time')}<p><b>Duration: ${hrs(F).toFixed(2)} hours</b></p>${ph(-1)}</div>`;
 return h+`<div class="row"><button class="btn sec" onclick="saveF('draft')">Save Draft</button><button class="btn" onclick="saveF('submitted')">Submit</button></div>`}
 function saveF(s){if(!F.site)return toast('Please enter Site');F.status=s;const t=V.slice(0,2),a=DB[t],i=a.findIndex(x=>x.id==F.id);i<0?a.push(F):a[i]=F;sv();toast(s=='draft'?'Draft saved':'Submitted');go(t+'D',null,true)}
@@ -114,32 +143,66 @@ const docH=t=>`<div class="dh">${logo(52)}<div><b>UTOPIA INDUSTRIES (PVT) LTD.</
 const kv=a=>`<table class="kv">${a.map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('')}</table>`;
 const pics=a=>a&&a.length?`<div class="ph">${a.map(s=>`<img src="${s}">`).join('')}</div>`:'';
 const tbl=(h,r)=>`<div class="sc"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.length?r.map(c=>`<tr>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}">No data</td></tr>`}</table></div>`;
-const cards=a=>`<div class="kp">${a.map(([k,v])=>`<div><b>${v}</b><span>${k}</span></div>`).join('')}</div>`;
 const pb=b=>`<div class="row np"><button class="btn sec" onclick="back('${b}')">Back</button><button class="btn" onclick="pdf()">Print / PDF</button></div>`;
 function rep(){const{t,id}=ctx,x=DB[t].find(o=>o.id==id);let b='';
 if(t=='sc')b=docH('OEKO-TEX Spot Check - Spot Check Detail')+kv([['Date',x.date],['Site',x.site],['Department',x.dept],['HOD',x.hod],['Performed by',x.by],['Status',x.status]])+x.items.map((a,i)=>`<div class="blk"><b>Article ${i+1}</b>${kv([['Article',a.art],['Model',a.model],['SKU',a.sku],['Country / Region',a.country],['Result',a.st],['Remarks',a.rem]])+pics(a.ph)}</div>`).join('');
 if(t=='au')b=docH('Internal Audit Report')+kv([['Audit No.',x.no],['Date',x.date],['Site',x.site],['Department',x.dept],['Auditor',x.auditor],['Auditee',x.auditee],['Department Head',x.hod],['Concern person',x.person],['Status',x.status]])+x.items.map((a,i)=>`<div class="blk"><b>Non-Conformity ${pad(i+1)}</b>${kv([['Description',a.desc],['Severity',a.sev],['Location',a.loc],['Concern person',a.person]])+pics(a.ph)}</div>`).join('')+`<h3>CAPA</h3>`+tbl(['NC','Severity','Root cause','Corrective action','Responsible','Target','Status'],x.items.map((a,i)=>[pad(i+1),a.sev,esc(a.rc),esc(a.ca),esc(a.resp),a.target,a.cs]));
 if(t=='tr')b=docH('Training & Awareness Record')+kv([['Training No.',x.no],['Date',x.date],['Site',x.site],['Department',x.dept],['Content',x.content],['Trainer',x.trainer],['Participants',x.part],['Time',x.from+' - '+x.to],['Training hours',hrs(x).toFixed(2)],['Person-hours',(hrs(x)*x.part).toFixed(2)]])+pics(x.ph);
 return `<div class="doc">${b}</div>`+pb(t+'D')}
-function capa(){const r=[];DB.au.filter(S).forEach(a=>a.items.forEach((f,i)=>{if(!FL.cs||f.cs==FL.cs)r.push([a.no,a.date,esc(a.site),esc(a.dept),esc(f.desc),f.sev,esc(f.rc),esc(f.ca),esc(f.resp),f.target,`<button class="btn sm np" onclick="tog(${a.id},${i})">${f.cs}</button>`])}));
+function capa(){const r=[];DB.au.filter(S).forEach(a=>a.items.forEach((f,i)=>{if(!FL.cs||f.cs==FL.cs)r.push([a.no,a.date,esc(a.site),esc(a.dept),esc(f.desc),f.sev,esc(f.rc),esc(f.ca),esc(f.resp),f.target,f.cs+` <button class="btn sm np" onclick="capaEdit(${a.id},${i})">Edit CAPA</button>`])}));
 return head('Audit Findings & CAPA','au')+`<div class="card np">${sel('cs','Status',['Open','Closed'])}</div><div class="doc">${docH('Audit Findings & CAPA Tracker')}${tbl(['Audit No.','Date','Site','Dept','Finding','Severity','Root cause','Corrective action','Responsible','Target','Status'],r)}</div>`+pb('au')}
+function capaEdit(id,i){const a=DB.au.find(x=>x.id==id);F={aid:id,idx:i,no:a.no,items:[JSON.parse(JSON.stringify(a.items[i]))]};go('capaF')}
+function capaF(){const f=F.items[0];return head('CAPA - '+F.no+' / NC '+pad(F.idx+1),'auC')+`<div class="card"><b>Finding</b><p>${esc(f.desc)}</p><span class="tag">${f.sev}</span> <span class="m">${esc(f.loc)}</span></div><div class="card">${fld('Root cause','rc',0,'ta')+fld('Corrective action','ca',0,'ta')+fld('Responsible person','resp',0)+fld('Target date','target',0,'date')+fld('Status','cs',0,0,['Open','Closed'])}</div><button class="btn" onclick="saveCapa()">Save CAPA</button>`}
+function saveCapa(){DB.au.find(x=>x.id==F.aid).items[F.idx]=F.items[0];sv();toast('CAPA saved');back('auC')}
 function tog(id,i){const f=DB.au.find(a=>a.id==id).items[i];f.cs=f.cs=='Open'?'Closed':'Open';sv();render()}
 /* DASHBOARDS */
 const sel=(k,l,o)=>`<label>${l}<select onchange="FL['${k}']=this.value;render()"><option value="">All</option>${o.map(x=>`<option ${FL[k]==x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
 const sites=()=>uniq([...DB.sc,...DB.au,...DB.tr].filter(S).map(x=>x.site));
-const bars=(t,rows,names,cols)=>{const mx=Math.max(1,...Object.values(rows).map(v=>v.reduce((a,b)=>a+b,0)));return `<div class="card"><b>${t}</b><div class="lg2">${names.map((n,i)=>`<i style="background:${cols[i]}"></i>${n}`).join('')}</div>`+(Object.keys(rows).length?Object.entries(rows).map(([k,v])=>`<div class="br"><span>${esc(k)}</span><div>${v.map((n,i)=>n?`<em style="width:${n/mx*100}%;background:${cols[i]}">${+n.toFixed?+n.toFixed(1):n}</em>`:'').join('')}</div></div>`).join(''):'<p class="m">No submitted data</p>')+'</div>'};
-const add=(o,k,i,n)=>{(o[k]=o[k]||[0,0,0])[i]+=n};
-function dscH(){const A=DB.sc.filter(x=>S(x)&&(!FL.site||x.site==FL.site)&&(!FL.by||x.by==FL.by)),o={};let p=0,f=0;A.forEach(x=>x.items.forEach(a=>{if(FL.res&&a.st!=FL.res)return;a.st=='Pass'?p++:f++;add(o,x.site,a.st=='Pass'?0:1,1)}));
-return cards([['Spot checks',A.length],['Articles',p+f],['Pass',p],['Fail',f]])+bars('Articles by site',o,['Pass','Fail'],['#1e8e4e','#c62828'])}
-function dauH(){const A=DB.au.filter(x=>S(x)&&(!FL.site||x.site==FL.site)),o={};let c=[0,0,0],op=0,cl=0;A.forEach(x=>x.items.forEach(f=>{if(FL.sev&&f.sev!=FL.sev)return;const i=['Minor','Major','Critical'].indexOf(f.sev);c[i]++;add(o,x.site,i,1);f.cs=='Open'?op++:cl++}));
-return cards([['Audits',A.length],['Findings',c[0]+c[1]+c[2]],['Critical',c[2]],['Major',c[1]],['Minor',c[0]],['Open',op],['Closed',cl]])+bars('Findings by site',o,['Minor','Major','Critical'],['#e6c200','#e69500','#c62828'])}
-function dtrH(){const A=DB.tr.filter(x=>S(x)&&(!FL.site||x.site==FL.site)&&(!FL.tr||x.trainer==FL.tr)),a={},b={};let h=0,p=0;A.forEach(x=>{const z=hrs(x);h+=z;p+=+x.part||0;add(a,x.site,0,z);add(b,x.trainer||'-',0,z)});
-return cards([['Trainings',A.length],['Participants',p],['Hours',h.toFixed(1)],['Person-hrs',A.reduce((s,x)=>s+hrs(x)*(+x.part||0),0).toFixed(1)]])+bars('Training hours by site',a,['Hours'],['#0b5ea8'])+bars('Training hours by trainer',b,['Hours'],['#6a4bb5'])}
-const fb=a=>`<div class="card np fl">${a}</div>`;
-const dsc=()=>head('Spot Check Dashboard','sc')+fb(sel('site','Site',sites())+sel('res','Result',['Pass','Fail'])+sel('by','Performed by',uniq(DB.sc.map(x=>x.by))))+`<div class="doc">${docH('Spot Check Dashboard')}${dscH()}</div>`+pb('sc');
-const dau=()=>head('Audit Dashboard','au')+fb(sel('site','Site',sites())+sel('sev','Severity',['Minor','Major','Critical']))+`<div class="doc">${docH('Internal Audit Dashboard')}${dauH()}</div>`+pb('au');
-const dtr=()=>head('Training Dashboard','tr')+fb(sel('site','Site',sites())+sel('tr','Trainer',uniq(DB.tr.map(x=>x.trainer))))+`<div class="doc">${docH('Training Dashboard')}${dtrH()}</div>`+pb('tr');
-const dash=()=>head('Dashboard','home')+fb(sel('site','Site',sites()))+`<div class="doc">${docH('Complete Dashboard')}<h3>Spot Check</h3>${dscH()}<h3>Internal Audit</h3>${dauH()}<h3>Training & Awareness</h3>${dtrH()}</div>`+pb('home');
+const inR=d=>(!FL.from||d>=FL.from)&&(!FL.to||d<=FL.to),mon=d=>(d||'').slice(0,7)||'-';
+const obj=(o,f)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,f(v)]));
+const trend=m=>{const r={};Object.keys(m).sort().slice(-6).forEach(k=>r[k.slice(5)+'/'+k.slice(2,4)]=[m[k]]);return r};
+const cards=a=>`<div class="kp">${a.map(([k,v,c])=>`<div style="border-top-color:${c||'var(--p)'}"><b style="color:${c||'var(--p)'}">${v}</b><span>${k}</span></div>`).join('')}</div>`;
+const nod='<p class="m">No submitted data</p>',lgd=(n,c)=>`<div class="lg2">${n.map((x,i)=>`<i style="background:${c[i]}"></i>${x}`).join(' ')}</div>`;
+function donut(t,d,ctr){const tot=d.reduce((a,x)=>a+x[1],0),R=48,C=2*Math.PI*R;let off=0;
+const seg=tot?d.filter(x=>x[1]>0).map(x=>{const l=x[1]/tot*C,e=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${x[2]}" stroke-width="22" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=l;return e}).join(''):`<circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--b)" stroke-width="22"/>`;
+return `<div class="card"><b>${t}</b><div class="dn"><svg width="140" height="140" viewBox="0 0 140 140">${seg}<text x="70" y="68" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${ctr[0]}</text><text x="70" y="85" text-anchor="middle" font-size="10" fill="var(--m)">${ctr[1]}</text></svg><div>${d.map(x=>`<div class="lgd"><i style="background:${x[2]}"></i>${x[0]} <b>${x[1]}</b> <span class="m">${tot?Math.round(x[1]/tot*100):0}%</span></div>`).join('')}</div></div></div>`}
+function vbar(t,rows,names,cols){const k=Object.keys(rows);if(!k.length)return `<div class="card"><b>${t}</b>${nod}</div>`;
+const tots=k.map(x=>rows[x].reduce((a,b)=>a+b,0)),mx=Math.max(1,...tots),W=Math.max(320,k.length*62+44),H=200,L=32,B=40,T=16,ph=H-B-T,step=Math.ceil(mx/4),top=step*4,bw=Math.min(34,(W-L)/k.length-16);let g='';
+for(let i=0;i<=4;i++){const y=T+ph-ph*i/4;g+=`<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--b)"/><text x="${L-4}" y="${y+3}" text-anchor="end" font-size="9" fill="var(--m)">${step*i}</text>`}
+k.forEach((x,j)=>{const cx=L+(W-L)/k.length*(j+.5);let y=T+ph;rows[x].forEach((v,i)=>{if(!v)return;const h=v/top*ph;y-=h;g+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${cols[i]}"/>`});g+=`<text x="${cx}" y="${y-4}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${+tots[j].toFixed(1)}</text><text x="${cx}" y="${H-B+14}" text-anchor="middle" font-size="10" fill="var(--m)">${esc(x.length>9?x.slice(0,8)+'…':x)}</text>`});
+return `<div class="card"><b>${t}</b>${names.length>1?lgd(names,cols):''}<div class="sc"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${g}</svg></div></div>`}
+function hbar(t,rows,col){const e=Object.entries(rows).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=Math.max(1,...e.map(x=>x[1]));
+return `<div class="card"><b>${t}</b>`+(e.length?e.map(([k,v])=>`<div class="br"><span>${esc(k)}</span><div><em style="width:${v/mx*100}%;background:${col}">${+v.toFixed(1)}</em></div></div>`).join(''):nod)+`</div>`}
+const tb=(t,h,r)=>`<div class="card"><b>${t}</b>${tbl(h,r)}</div>`,pc=(a,b)=>(b?Math.round(a/b*100):0)+'%';
+function dscH(){const A=DB.sc.filter(x=>S(x)&&(!FL.site||x.site==FL.site)&&(!FL.by||x.by==FL.by)&&inR(x.date)),st={},by={},mo={},fl=[];let p=0,f=0;
+A.forEach(x=>{const m=st[x.site]=st[x.site]||{c:0,p:0,f:0};m.c++;mo[mon(x.date)]=(mo[mon(x.date)]||0)+1;x.items.forEach(a=>{if(FL.res&&a.st!=FL.res)return;const ok=a.st=='Pass';ok?(p++,m.p++):(f++,m.f++);const b=x.by||'-';by[b]=(by[b]||0)+1;if(!ok)fl.push([x.date,esc(x.site),esc(a.art),esc(a.model),esc(a.sku),esc(a.country),esc(a.rem)])})});
+return cards([['Spot checks',A.length,'#60a5fa'],['Articles',p+f,'#a78bfa'],['Pass',p,'#34d399'],['Fail',f,'#f87171'],['Pass rate',pc(p,p+f),'#2dd4bf']])
++donut('Pass vs Fail',[['Pass',p,'#34d399'],['Fail',f,'#f87171']],[pc(p,p+f),'pass rate'])
++vbar('Articles by site',obj(st,m=>[m.p,m.f]),['Pass','Fail'],['#34d399','#f87171'])
++vbar('Spot checks by month',trend(mo),['Checks'],['#60a5fa'])+hbar('Articles by performed by',by,'#a78bfa')
++tb('Site-wise summary',['Site','Checks','Articles','Pass','Fail','Pass %'],Object.entries(st).map(([k,m])=>[esc(k),m.c,m.p+m.f,m.p,m.f,pc(m.p,m.p+m.f)]))
++tb('Failed articles',['Date','Site','Article','Model','SKU','Country','Remarks'],fl)}
+function dauH(){const A=DB.au.filter(x=>S(x)&&(!FL.site||x.site==FL.site)&&inR(x.date)),st={},dp={},mo={},od=[],c=[0,0,0],SV=['Minor','Major','Critical'];let op=0,cl=0;
+A.forEach(x=>{const m=st[x.site]=st[x.site]||{a:0,s:[0,0,0],o:0,c:0};m.a++;x.items.forEach(f=>{if(FL.sev&&f.sev!=FL.sev)return;const k=SV.indexOf(f.sev);c[k]++;m.s[k]++;const d=dp[x.dept||'-']=dp[x.dept||'-']||[0,0,0];d[k]++;mo[mon(x.date)]=(mo[mon(x.date)]||0)+1;
+if(f.cs=='Closed'){cl++;m.c++}else{op++;m.o++;if(f.target&&f.target<today())od.push([x.no,esc(x.site),esc(f.desc),f.sev,esc(f.resp),f.target])}})});
+const n=c[0]+c[1]+c[2],col=['#fbbf24','#fb923c','#f87171'];
+return cards([['Audits',A.length,'#60a5fa'],['Findings',n,'#a78bfa'],['Critical',c[2],col[2]],['Major',c[1],col[1]],['Minor',c[0],'#fbbf24'],['Open',op,'#f87171'],['Closed',cl,'#34d399'],['Closure %',pc(cl,n),'#2dd4bf'],['Overdue',od.length,'#f87171']])
++donut('Findings by severity',SV.map((k,i)=>[k,c[i],col[i]]),[n,'findings'])+donut('CAPA status',[['Open',op,'#f87171'],['Closed',cl,'#34d399']],[pc(cl,n),'closed'])
++vbar('Findings by site',obj(st,m=>m.s),SV,col)+vbar('Findings by department',dp,SV,col)+vbar('Findings by month',trend(mo),['Findings'],['#60a5fa'])
++tb('Site-wise summary',['Site','Audits','Findings','Crit','Maj','Min','Open','Closed'],Object.entries(st).map(([k,m])=>[esc(k),m.a,m.s[0]+m.s[1]+m.s[2],m.s[2],m.s[1],m.s[0],m.o,m.c]))
++tb('Overdue CAPA (target date passed, still open)',['Audit','Site','Finding','Severity','Responsible','Target'],od)}
+function dtrH(){const A=DB.tr.filter(x=>S(x)&&(!FL.site||x.site==FL.site)&&(!FL.tr||x.trainer==FL.tr)&&inR(x.date)),st={},tr={},dp={},mo={};let h=0,p=0,ph=0;
+A.forEach(x=>{const z=hrs(x),n=+x.part||0;h+=z;p+=n;ph+=z*n;const m=st[x.site]=st[x.site]||{t:0,p:0,h:0};m.t++;m.p+=n;m.h+=z;const a=x.trainer||'-',d=x.dept||'-';tr[a]=(tr[a]||0)+z;dp[d]=(dp[d]||0)+z;mo[mon(x.date)]=(mo[mon(x.date)]||0)+z});
+return cards([['Trainings',A.length,'#a78bfa'],['Participants',p,'#60a5fa'],['Hours',h.toFixed(1),'#fb923c'],['Person-hrs',ph.toFixed(1),'#34d399'],['Avg participants',A.length?(p/A.length).toFixed(1):0,'#2dd4bf']])
++vbar('Training hours by site',obj(st,m=>[m.h]),['Hours'],['#a78bfa'])+vbar('Training hours by month',trend(mo),['Hours'],['#fb923c'])
++hbar('Hours by trainer',tr,'#60a5fa')+hbar('Hours by department',dp,'#2dd4bf')
++tb('Site-wise summary',['Site','Trainings','Participants','Hours'],Object.entries(st).map(([k,m])=>[esc(k),m.t,m.p,m.h.toFixed(2)]))
++tb('Recent trainings',['No.','Date','Site','Dept','Trainer','Participants','Hours'],[...A].sort((a,b)=>b.date>a.date?1:-1).slice(0,10).map(x=>[x.no,x.date,esc(x.site),esc(x.dept),esc(x.trainer),x.part,hrs(x).toFixed(2)]))}
+const fb=a=>`<div class="card np fl">${a}</div>`,dt=(k,l)=>`<label>${l}<input type="date" value="${FL[k]||''}" onchange="FL['${k}']=this.value;render()"></label>`,FB=a=>fb(a+dt('from','From')+dt('to','To'));
+const dsc=()=>head('Spot Check Dashboard','sc')+FB(sel('site','Site',sites())+sel('res','Result',['Pass','Fail'])+sel('by','Performed by',uniq(DB.sc.map(x=>x.by))))+`<div class="doc">${docH('Spot Check Dashboard')}${dscH()}</div>`+pb('sc');
+const dau=()=>head('Audit Dashboard','au')+FB(sel('site','Site',sites())+sel('sev','Severity',['Minor','Major','Critical']))+`<div class="doc">${docH('Internal Audit Dashboard')}${dauH()}</div>`+pb('au');
+const dtr=()=>head('Training Dashboard','tr')+FB(sel('site','Site',sites())+sel('tr','Trainer',uniq(DB.tr.map(x=>x.trainer))))+`<div class="doc">${docH('Training Dashboard')}${dtrH()}</div>`+pb('tr');
+const dash=()=>head('Dashboard','home')+FB(sel('site','Site',sites()))+`<div class="doc">${docH('Complete Dashboard')}<h3 class="sec" style="border-color:#2dd4bf">Spot Check</h3>${dscH()}<h3 class="sec" style="border-color:#60a5fa">Internal Audit</h3>${dauH()}<h3 class="sec" style="border-color:#a78bfa">Training & Awareness</h3>${dtrH()}</div>`+pb('home');
 function sum(){const sc=DB.sc.filter(S),au=DB.au.filter(S),tr=DB.tr.filter(S);
 return head('Summary & Details','home')+`<div class="doc">${docH('Complete Summary Report')}<h3>Spot Checks</h3>`+tbl(['Date','Site','Dept','By','Articles','Fail'],sc.map(x=>[x.date,esc(x.site),esc(x.dept),esc(x.by),x.items.length,x.items.filter(a=>a.st=='Fail').length]))+`<h3>Internal Audits</h3>`+tbl(['No.','Date','Site','Dept','Auditor','Findings','Crit','Maj','Min','Open'],au.map(x=>[x.no,x.date,esc(x.site),esc(x.dept),esc(x.auditor),x.items.length,...['Critical','Major','Minor'].map(s=>x.items.filter(f=>f.sev==s).length),x.items.filter(f=>f.cs=='Open').length]))+`<h3>Training & Awareness</h3>`+tbl(['No.','Date','Site','Dept','Trainer','Participants','Hours'],tr.map(x=>[x.no,x.date,esc(x.site),esc(x.dept),esc(x.trainer),x.part,hrs(x).toFixed(2)]))+`<p class="m">Only submitted records are included.</p></div>`+pb('home')}
 async function pdf(){const el=document.querySelector('.doc'),C=window.Capacitor;

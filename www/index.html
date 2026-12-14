@@ -230,10 +230,18 @@ const EDV=['scF','auF','trF','capaF'];
 function rebuild(){['sc','au'].forEach(t=>DB[t]=Object.values(raw[t]).map(h=>({...h,items:Object.values(raw.it).filter(i=>i.pc==t&&i.pid==h.id).sort((a,b)=>a.ts-b.ts)})));DB.tr=Object.values(raw.tr);if(!EDV.includes(V)&&V!='login'){try{render()}catch(e){go('home')}}}
 function sync(){const on=(q,k)=>unsub.push(q.onSnapshot(s=>{raw[k]={};s.forEach(d=>raw[k][d.ref.path]=d.data());rebuild()},e=>toast('Sync error: '+e.code)));['sc','au','tr'].forEach(t=>on(dbx.collection(t),t));on(dbx.collectionGroup('it'),'it')}
 const fail=e=>toast('Save failed: '+(e.code||e.message));
-function cloudSave(t,R){const b=dbx.batch(),{items,del,...h}=R,ref=dbx.collection(t).doc(String(R.id));h.cb=h.cb||USER;h.ub=USER;h.upd=Date.now();b.set(ref,h);
-(items||[]).forEach(it=>{it.fid=it.fid||'i'+Date.now()+Math.random().toString(36).slice(2,6);it.pc=t;it.pid=R.id;it.ts=it.ts||Date.now();it.u=it.u||USER;b.set(ref.collection('it').doc(it.fid),it)});
-(del||[]).forEach(f=>b.delete(ref.collection('it').doc(f)));b.commit().catch(fail)}
-function cloudDone(s){const t=V.slice(0,2);if([F,...(F.items||[])].some(o=>JSON.stringify(o).length>950000))return toast('Too many photos - remove some');cloudSave(t,F);toast(s=='draft'?'Draft saved':'Submitted');go(t+'D',null,true)}
+function cloudSave(t,R){const {items,del,...h}=R,ref=dbx.collection(t).doc(String(R.id));h.cb=h.cb||USER;h.ub=USER;h.upd=Date.now();
+const hb=dbx.batch();hb.set(ref,h);(del||[]).forEach(f=>hb.delete(ref.collection('it').doc(f)));const jobs=[hb.commit()];
+(items||[]).forEach(it=>{it.fid=it.fid||'i'+Date.now()+Math.random().toString(36).slice(2,6);it.pc=t;it.pid=R.id;it.ts=it.ts||Date.now();it.u=it.u||USER;jobs.push(ref.collection('it').doc(it.fid).set(it))});
+return Promise.all(jobs).catch(fail)}
+const LIM=900000,sz=o=>JSON.stringify(o).length;
+const reshrink=(s,m,q)=>new Promise(r=>{const im=new Image;im.onload=()=>{const k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',q))};im.onerror=()=>r(s);im.src=s});
+async function fit(o){if(sz(o)<=LIM)return true;if(!o.ph||!o.ph.length)return false;for(const[m,q]of[[560,.5],[480,.4],[400,.35]]){o.ph=await Promise.all(o.ph.map(x=>reshrink(x,m,q)));if(sz(o)<=LIM)return true}return false}
+let SAVING=false;
+async function cloudDone(s){if(SAVING)return;SAVING=true;try{const t=V.slice(0,2),{items,del,...h}=F;toast('Saving...');
+if(!await fit(t=='tr'?F:h)){SAVING=false;return toast('Too many photos - remove some')}
+for(let i=0;i<(items||[]).length;i++){if(!await fit(items[i])){SAVING=false;return toast((t=='sc'?'Article ':'Finding ')+(i+1)+' has too many photos - remove some')}}
+cloudSave(t,F);toast(s=='draft'?'Draft saved':'Submitted');SAVING=false;go(t+'D',null,true)}catch(e){SAVING=false;fail(e)}}
 if(CL){firebase.initializeApp(FBCFG);dbx=firebase.firestore();dbx.enablePersistence({synchronizeTabs:false}).catch(()=>{});fa=firebase.auth();
 fa.onAuthStateChanged(u=>{if(u){USER=u.email.split('@')[0];if(!unsub.length)sync();if(V=='login'){go('home');H=[]}}else{unsub.forEach(f=>f());unsub=[];raw={sc:{},au:{},tr:{},it:{}};DB={sc:[],au:[],tr:[]};USER='';go('login');H=[]}})}
 

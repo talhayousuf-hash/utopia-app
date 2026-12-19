@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracline - Corrective Action Response</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f9;color:#1c2431;font:15px/1.5 'Segoe UI',Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#0b1f3a,#12305a);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:3px solid #c9922e}
+header b{font-size:22px;letter-spacing:.3px}header b i{font-style:normal;color:#f3cd75}header span{display:block;font-size:12px;color:#e9c77d;letter-spacing:1px;text-transform:uppercase}
+main{max-width:820px;margin:18px auto;padding:0 14px 60px}
+.card{background:#fff;border:1px solid #d9e0ea;border-radius:12px;padding:16px;margin:14px 0;box-shadow:0 2px 8px #0b1f3a12}
+h1{font-size:20px;margin:6px 0 4px;color:#0b1f3a}h2{font-size:16px;margin:0 0 8px;color:#0b1f3a}p{margin:4px 0 8px}.m{color:#5d6b7c;font-size:13px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 14px}.kv div span{display:block;font-size:12px;color:#5d6b7c}
+label{display:block;font-size:13px;color:#3b4859;margin:12px 0 3px;font-weight:600}label i{color:#c62828;font-style:normal}
+input,textarea{width:100%;padding:10px;border:1px solid #c4cedb;border-radius:8px;font:inherit;background:#fff}textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid #c9922e66;border-color:#c9922e}
+.sev{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff}.Minor{background:#b59b00}.Major{background:#e07a1f}.Critical{background:#c62828}
+.ph{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ph span{position:relative}.ph img{height:96px;border-radius:6px;border:1px solid #c4cedb}.ph u{position:absolute;top:3px;right:3px;background:#000a;color:#fff;border-radius:50%;width:20px;height:20px;text-align:center;text-decoration:none;font-size:12px;line-height:20px;cursor:pointer}
+.btn{border:0;border-radius:10px;padding:12px 20px;font:600 15px inherit;cursor:pointer;background:linear-gradient(135deg,#f3c969,#c9922e);color:#1b1405}.btn.sec{background:#fff;border:1.5px solid #c9922e;color:#8a5f14}
+.err{background:#fdecec;border:1px solid #f4b4b4;color:#8e1b1b;border-radius:8px;padding:10px;margin:10px 0}.ok{background:#e9f8ef;border:1px solid #a6dcb8;color:#14532d;border-radius:8px;padding:14px;margin:10px 0}
+.nt{background:#fff7e6;border:1px solid #f0d9a5;border-radius:8px;padding:8px 10px;font-size:13px}
+</style>
+<script src="firebase-config.js"></script><script src="firebase-app-compat.js"></script><script src="firebase-firestore-compat.js"></script>
+</head><body>
+<header><svg width="40" height="34" viewBox="9 15 49 42"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="14" y1="18" x2="50" y2="48"><stop offset="0" stop-color="#3be3c0"/><stop offset="1" stop-color="#0fb08a"/></linearGradient></defs><path d="M17 20.5H46" stroke="url(#g)" stroke-width="5.5" stroke-linecap="round"/><path d="M33.5 21V45a3 3 0 0 0 3 3H40" stroke="url(#g)" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="14.5" cy="20.5" r="2.8" fill="#f6c453"/><circle cx="47.5" cy="46.5" r="2.8" fill="#f09a2a"/><path d="M44 53H55" stroke="#f6c453" stroke-width="2" stroke-linecap="round"/></svg><div><b>Trac<i>line</i></b><span>Corrective Action Response</span></div></header>
+<main id="m"><p class="m">Loading...</p></main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),tok=new URLSearchParams(location.search).get('t');
+let SH,RS={},PH={},db,ref;
+const msg=t=>{$('m').innerHTML='<div class="card"><p>'+esc(t)+'</p></div>'};
+async function init(){
+ if(!tok||!window.FBCFG||!FBCFG.apiKey||!window.firebase)return msg('This link is not valid.');
+ firebase.initializeApp(FBCFG);db=firebase.firestore();ref=db.collection('shares').doc(tok);
+ try{const d=await ref.get();if(!d.exists)return msg('This link is not valid.');SH=d.data();
+  if(Date.now()>SH.exp)return msg('This link has expired. Please ask the sender for a new link.');
+  const rs=await ref.collection('resp').get();rs.forEach(x=>RS[x.id]=x.data())}
+ catch(e){return msg('Could not open this link ('+(e.code||e.message)+').')}
+ SH.items.forEach(i=>PH[i.fid]=(RS[i.fid]&&RS[i.fid].ph)||[]);render()}
+function render(){const first=Object.values(RS)[0]||{};
+ $('m').innerHTML=`<div class="card"><h1>Corrective action requested</h1><p class="m">Please enter the root cause, corrective action and evidence for the finding(s) below, then press Submit. You can open this link again to update your answer.</p>
+ <div class="kv"><div><span>Audit No.</span>${esc(SH.an)}</div><div><span>Audit date</span>${esc(SH.date)}</div><div><span>Site</span>${esc(SH.site)}</div><div><span>Department</span>${esc(SH.dept)}</div><div><span>Requested by</span>${esc(SH.by)}</div></div></div>`+
+ SH.items.map(it=>{const r=RS[it.fid]||{};return `<div class="card"><h2>Non-Conformity ${pad(it.n)} <span class="sev ${esc(it.sev)}">${esc(it.sev)}</span></h2><p>${esc(it.desc)}</p><p class="m">${it.loc?'Location: '+esc(it.loc)+'. ':''}${it.person?'Concern: '+esc(it.person)+'.':''}</p>
+ <label>Root cause <i>*</i></label><textarea id="rc_${it.fid}">${esc(r.rc)}</textarea>
+ <label>Corrective action <i>*</i></label><textarea id="ca_${it.fid}">${esc(r.ca)}</textarea>
+ <label>Responsible person</label><input id="rp_${it.fid}" value="${esc(r.rp)}">
+ <label>Target completion date</label><input type="date" id="tg_${it.fid}" value="${esc(r.target||it.tg)}">
+ <label>Evidence pictures</label><div class="ph" id="ph_${it.fid}"></div><button class="btn sec" type="button" onclick="addPic('${it.fid}')">+ Add picture</button> <span class="m">(up to 8 pictures)</span></div>`}).join('')+
+ `<div class="card"><label>Your name <i>*</i></label><input id="by" value="${esc(first.by)}"><label>Phone or email (optional)</label><input id="ct" value="${esc(first.ct)}">
+ <div id="msg"></div><p style="margin-top:14px"><button class="btn" type="button" onclick="submitAll()">Submit</button></p><div class="nt">Your response is saved securely and the Compliance team can see it immediately.</div></div>`;
+ SH.items.forEach(i=>drawPh(i.fid))}
+function drawPh(f){$('ph_'+f).innerHTML=PH[f].map((s,j)=>`<span><img src="${s}"><u onclick="rmPic('${f}',${j})">x</u></span>`).join('')}
+const rmPic=(f,j)=>{PH[f].splice(j,1);drawPh(f)};
+const shrink=f=>new Promise(r=>{const im=new Image,u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.6))};im.src=u});
+function addPic(f){const n=document.createElement('input');n.type='file';n.accept='image/*';n.multiple=true;n.onchange=async()=>{for(const x of n.files){if(PH[f].length>=8){break}PH[f].push(await shrink(x))}drawPh(f)};n.click()}
+const err=t=>{$('msg').innerHTML='<div class="err">'+esc(t)+'</div>';return false};
+async function submitAll(){const by=$('by').value.trim();if(!by)return err('Please enter your name.');
+ const b=db.batch();let n=0;
+ for(const it of SH.items){const rc=$('rc_'+it.fid).value.trim(),ca=$('ca_'+it.fid).value.trim();if(!rc&&!ca&&!PH[it.fid].length)continue;
+  if(!rc||!ca)return err('Non-Conformity '+pad(it.n)+': root cause and corrective action are both required.');
+  const d={pid:SH.aid,fid:it.fid,pc:'au',rc:rc,ca:ca,rp:$('rp_'+it.fid).value.trim(),target:$('tg_'+it.fid).value,ph:PH[it.fid],by:by,ct:$('ct').value.trim(),ts:Date.now()};
+  if(JSON.stringify(d).length>900000)return err('Non-Conformity '+pad(it.n)+': pictures are too large. Please remove some.');
+  b.set(ref.collection('resp').doc(it.fid),d);n++}
+ if(!n)return err('Please fill at least one finding.');
+ $('msg').innerHTML='<p class="m">Submitting...</p>';
+ try{await b.commit();$('msg').innerHTML='<div class="ok"><b>Thank you.</b> Your response has been submitted. You may close this page, or open the link again to update it.</div>'}
+ catch(e){err('Could not submit ('+(e.code||e.message)+'). Please check your internet and try again.')}}
+init();
+</script></body></html>

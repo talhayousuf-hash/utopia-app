@@ -46,7 +46,7 @@ function auditRefPanel(i){
  <label>Category<select onchange="auditRefUpdate(${i},'category',this.value)"><option value="">All categories</option>${cats.map(c=>`<option value="${esc(c)}" ${state.category===c?'selected':''}>${esc(c)}</option>`).join('')}</select></label></details>
  <div id="audit-ref-results-${i}"></div>
  ${f.refId?`<div class="ar-selected"><b>Selected references</b><p><a href="${esc(f.refUrl)}" target="_blank" rel="noopener">${esc(f.refLabel)}</a></p>
- ${(f.refRelated||[]).map(r=>`<p><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.label)}</a></p>`).join('')}
+ 
  <small>Verify applicability and clause before approval.</small><p><button type="button" class="btn sm sec" onclick="clearAuditRef(${i})">Change reference</button></p></div>`:''}</div>`;
 }
 function useAuditRef(i,idx,pairIdx=-1){

@@ -40,7 +40,7 @@ async function init(){
  SH.items.forEach(i=>PH[i.fid]=(RS[i.fid]&&RS[i.fid].ph)||[]);render()}
 function render(){const first=Object.values(RS)[0]||{};
  $('m').innerHTML=`<div class="card"><h1>Corrective action requested</h1><p class="m">Please enter the root cause, corrective action and evidence for the finding(s) below, then press Submit. You can open this link again to update your answer.</p>
- <div class="kv"><div><span>Audit No.</span>${esc(SH.an)}</div><div><span>Audit date</span>${esc(SH.date)}</div><div><span>Site</span>${esc(SH.site)}</div><div><span>Department</span>${esc(SH.dept)}</div><div><span>Requested by</span>${esc(SH.by)}</div></div></div>`+
+ <div class="kv"><div><span>Reference No.</span>${esc(SH.an)}</div><div><span>Date</span>${esc(SH.date)}</div><div><span>Site</span>${esc(SH.site)}</div><div><span>Department</span>${esc(SH.dept)}</div><div><span>Requested by</span>${esc(SH.by)}</div></div></div>`+
  SH.items.map(it=>{const r=RS[it.fid]||{};return `<div class="card"><h2>Non-Conformity ${pad(it.n)} <span class="sev ${esc(it.sev)}">${esc(it.sev)}</span></h2><p>${esc(it.desc)}</p><p class="m">${it.loc?'Location: '+esc(it.loc)+'. ':''}${it.person?'Concern: '+esc(it.person)+'.':''}</p>
  <label>Root cause <i>*</i></label><select id="rcc_${it.fid}"><option value="">-- Select root cause --</option>${RC.map(o=>`<option${o==splitRc(r.rc)[0]?' selected':''}>${esc(o)}</option>`).join('')}</select>
  <label>Root cause details (why did it happen?)</label><textarea id="rc_${it.fid}">${esc(splitRc(r.rc)[1])}</textarea>

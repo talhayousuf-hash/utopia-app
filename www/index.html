@@ -410,6 +410,12 @@ const inner=render;
 render=function(){inner();const n=document.querySelector('#app nav.nav');if(!n)return;const on=V=='tx'||TR!='';
  if(on)n.querySelectorAll('button').forEach(b=>b.classList.remove('on'));
  n.lastElementChild.insertAdjacentHTML('beforebegin',`<button class="${on?'on':''}" onclick="go('tx')">${ic('list',21)}<span>Trace</span></button>`)};
+const inner2=render;
+render=function(){inner2();if(V!='sum'&&V!='dash')return;const doc=document.querySelector('#app .doc');if(!doc)return;const all=DB.sc;
+ const html=NAMES.map(n=>{DB.sc=all.filter(x=>x.std==n);try{const h=`<h3 class="sec" style="border-color:#0d9488">Traceability: ${n}</h3>`;
+  if(V=='dash')return h+dscH().replace(/Spot [Cc]heck/g,'Traceability').replace(/Article/g,'Item');
+  return h+tbl(['Date','Site','Dept','By','Items',...ST,'Open CAPA'],DB.sc.filter(S).map(x=>[x.date,esc(x.site),esc(x.dept),esc(x.by),x.items.length,...ST.map(k=>x.items.filter(a=>stv(a)==k).length),x.items.filter(a=>a.capa&&a.cs!='Closed').length]))}finally{DB.sc=all}}).join('');
+ const note=V=='sum'&&[...doc.querySelectorAll('p.m')].pop();if(note)note.insertAdjacentHTML('beforebegin',html);else doc.insertAdjacentHTML('beforeend',html)};
 })();
 </script>
 </body></html>

@@ -373,4 +373,38 @@ fa.onAuthStateChanged(u=>{if(u){USER=u.email.split('@')[0];if(!unsub.length)sync
 
 try{const A=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.App;if(A)A.addListener('backButton',()=>{if($('ask').style.display=='flex')return ask0();if(V=='login'||(V=='home'&&!H.length))A.exitApp();else back('home')})}catch(e){}
 render();
-</script></body></html>
+</script><script>
+(function(){
+let TR='';const NAMES=['BS EN 15343','GRS','Product'];
+const LBL={'BS EN 15343':{'Article':'Batch no.','Model':'Supplier','SKU':'Waste source','Country / Region':'Lab report no.'},GRS:{'Article':'Lot no.','Model':'Supplier','SKU':'TC in','Country / Region':'Outgoing TC no.'},Product:{}};
+const PT='*Pass/Fail',YN='*Yes/No',W='Virgin kg#number,Pre-consumer kg#number,Post-consumer kg#number',IO='Input kg#number,Output kg#number';
+const D={'BS EN 15343':['Input material: @art,Date received#date,@model,@sku,Waste type*Post-consumer/Pre-consumer,Polymer*PP/PE/PET/Other,Previous use','Incoming inspection: Visual check'+PT+',Contamination %#number,Moisture %#number,Storage location','Processing: Line or machine,Process date#date,Temperature °C#number,'+IO,'Output testing: Melt flow index,Density,Ash content %#number,Lab name,@country,Test result'+PT,'Recycled content: '+W],
+GRS:['Supplier: @model,Scope certificate no.,Certification body,Certificate expiry#date','Incoming material: @art,@sku,TC quantity kg#number,Received kg#number,Invoice no.','Chain of custody: Stored separately'+YN+',Lot label on material'+YN+',Storage location','Production: Production order,'+IO,'Claim and dispatch: '+W+',Customer,@country'],
+Product:['Product: @art,@model,@sku,@country','Material link: Batch or lot no.,Standard*BS EN 15343/GRS,Material supplier','Production: PO no.,Production date#date,Line,'+IO,'Testing: Lab report no.,Test result'+PT,'Dispatch: Customer,Invoice no.,Dispatch date#date,Quantity#number']};
+const AT={art:'Article',model:'Model',sku:'SKU',country:'Country / Region'};
+const secs=()=>D[TR].map(x=>{const[h,l]=x.split(': ');return[h,l.split(',').map(f=>{const[n,o]=f.split('*'),[lb,type]=n.split('#'),k=lb[0]=='@'?lb.slice(1):'x_'+lb;return{k,l:lb[0]=='@'?(LBL[TR][AT[k]]||AT[k]):lb,type,o:o&&['',...o.split('/')]}})]});
+const calc=a=>{const g=k=>+a['x_'+k]||0,r=g('Pre-consumer kg')+g('Post-consumer kg'),all=r+g('Virgin kg'),i=g('Input kg'),o=g('Output kg');return[['Recycled content',all?(r/all*100).toFixed(1)+'%':'-'],['Process loss',i&&o?(o>i?'Output is more than input':(i-o)+' kg'):'-']]};
+const sum=a=>calc(a).map(c=>c.join(': ')).join(' · ');
+const baseForm=form;
+form=function(){if(!TR)return baseForm();const ed=DB.sc.some(x=>x.id==F.id);
+return head((ed?'Edit ':'New ')+TR+' Check','sc')+`<div class="card">${fld('Date','date',null,'date')+fld('Site','site')+fld('Department','dept')+fld('Department HOD','hod')+fld('Performed by','by')}</div>`+F.items.map((a,i)=>`<div class="card"><div class="row"><b>Item ${i+1}</b>${xb(i)}</div>${secs().map(([h,fs])=>`<details open><summary><b>${h}</b></summary>${fs.map(f=>fld(f.l,f.k,i,f.type,f.o)).join('')}</details>`).join('')}<div class="m" data-calc="${i}">${sum(a)}</div>${fld('Status','st',i,0,ST)+fld('Remarks','rem',i,'ta')}<div class="np"><button type="button" class="btn sm ${a.capa?'sec':''}" onclick="mkCapa(${i})">${a.capa?'✓ CAPA created (tap to remove)':'Create CAPA'}</button></div>${a.capa?fld('Severity','sev',i,0,['Minor','Major','Critical']):''}${ph(i)}</div>`).join('')+`<button class="btn sec" onclick="addIt()">+ Add Item</button><button class="btn sec" onclick="saveF('draft')">Save Draft</button><button class="btn" onclick="saveF('submitted')">Submit</button>`};
+document.addEventListener('input',e=>{const i=e.target.dataset.i;if(TR&&i!=null){const c=document.querySelector(`[data-calc="${i}"]`);if(c)c.textContent=sum(F.items[i])}});
+const mn=(txt,js,icon)=>`<button class="mn" onclick="${js}"><i style="background:#0d9488">${ic(icon,24)}</i><span>${txt}</span>${ic('next',18)}</button>`;
+window.trNew=()=>{newF('sc');F.std=TR;render()};
+window.trOpen=s=>go('tx',{std:s});
+function relabel(){const m=LBL[TR],w=document.createTreeWalker($('app'),NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){let t=n.nodeValue;const k=t.trim();if(m[k])t=t.replace(k,m[k]);n.nodeValue=t.replace(/Spot [Cc]heck/g,TR+' Traceability').replace(/S&C-SC-/g,'S&C-TR-').replace(/\bArticle\b/g,TR=='Product'?'Article':'Item')}}
+const base=render;
+render=function(){
+ if(V=='tx'){TR=ctx.std||'';document.body.className='';
+  $('app').innerHTML=(TR?head(TR+' Traceability','tx')+mn('New Check','trNew()','plus')+mn('Data / Summary',"go('scD')",'list')+mn('CAPA',"go('scC')",'tool')+mn('Dashboard',"go('scB')",'chart'):head('Traceability','home')+NAMES.map(s=>mn(s,`trOpen('${s}')`,'list')).join(''))+nav();return}
+ if(['home','login','sc','au','tr','dash','sum'].includes(V))TR='';
+ const all=DB.sc;if(V!='home')DB.sc=all.filter(x=>(x.std||'')==TR);
+ try{base()}finally{DB.sc=all}
+ if(TR)relabel();
+ if(TR&&V=='rep'){const x=all.find(o=>o.id==ctx.id),bl=document.querySelectorAll('#app .blk');if(x)x.items.forEach((a,i)=>{if(bl[i])bl[i].insertAdjacentHTML('beforeend',kv([...secs().flatMap(s=>s[1]).filter(f=>f.k.startsWith('x_')).map(f=>[f.l,a[f.k]]),...calc(a)]))})}
+ if(V=='home'){const d=document.querySelector(`#app .ses[onclick*="'dash'"]`),l=d||[...document.querySelectorAll('#app .ses')].pop(),h=`<button class="ses" onclick="go('tx')"><i>${ic('list',24)}</i><span><b>Traceability</b><small>BS EN 15343, GRS, Product</small></span><u>${ic('next',18)}</u></button>`;
+  if(l){l.insertAdjacentHTML(d?'beforebegin':'afterend',h);if(d)d.parentNode.appendChild(d)}else $('app').insertAdjacentHTML('beforeend',mn('Traceability',"go('tx')",'list'))}
+};
+})();
+</script>
+</body></html>

@@ -418,4 +418,66 @@ render=function(){inner2();if(V!='sum'&&V!='dash')return;const doc=document.quer
  const note=V=='sum'&&[...doc.querySelectorAll('p.m')].pop();if(note)note.insertAdjacentHTML('beforebegin',html);else doc.insertAdjacentHTML('beforeend',html)};
 })();
 </script>
+<style>
+:root body:not(.pp) .ses{position:relative;border:1px solid #ffffff14!important;border-radius:20px!important;box-shadow:0 8px 18px #0004;padding-top:15px!important;padding-bottom:15px!important}
+:root body:not(.pp) .ses i{width:48px!important;height:48px!important;border-radius:15px!important;background:var(--a,#ff7a66)!important;color:#0c1628!important;display:grid;place-items:center}
+:root body:not(.pp) .ses[onclick*="'au'"]{--a:#7aa9ff}:root body:not(.pp) .ses[onclick*="'tr'"]{--a:#b59cff}:root body:not(.pp) .ses[onclick*="'sum'"]{--a:#ffc857}:root body:not(.pp) .ses[onclick*="'tx'"]{--a:#35c7b8}:root body:not(.pp) .ses[onclick*="'dash'"]{--a:#f48fb1}
+:root body:not(.pp) .ses[onclick*="'sc'"] i{background:#fff!important;color:#e8685a!important}
+.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.st3 div{background:#152238;border:1px solid #ffffff14;border-radius:16px;padding:10px;text-align:center;color:#9fb0d0;font-size:12px}
+.st3 b{display:block;font-size:22px;color:var(--c)}
+:root body:not(.pp) .nav button.on{background:#ff7a6622;border-radius:14px}
+</style>
+<script>
+(function(){const r=render;render=function(){r();if(V!='home')return;const s=document.querySelector('#app .ses');if(!s)return;
+ const all=['sc','au','tr'].flatMap(k=>DB[k]),open=[...DB.sc,...DB.au].flatMap(x=>x.items).filter(a=>a.capa?a.cs!='Closed':a.cs=='Open').length;
+ const box=(c,n,l)=>`<div style="--c:${c}"><b>${n}</b>${l}</div>`;
+  s.parentNode.insertAdjacentHTML('afterbegin',`<div class="st3">${box('#35c7b8',all.filter(x=>x.status=='submitted').length,'Submitted')}${box('#ffc857',all.filter(x=>x.status=='draft').length,'Drafts')}${box('#ff7a66',open,'Open CAPA')}</div>`)}})();
+</script>
+<style>:root body.morn .hm p:first-of-type{color:#ffe7b0!important}:root body.morn .hm :is(h1,h2,p,small,b,div){text-shadow:0 1px 6px #0b1c3acc}</style>
+<script>
+(function(){const M=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4f8c"/><stop offset=".55" stop-color="#4f9fd6"/><stop offset="1" stop-color="#ffd59a"/></linearGradient></defs><rect width="400" height="230" fill="url(#sky)"/><circle cx="292" cy="150" r="48" fill="#ffd45c" opacity=".3"/><circle cx="292" cy="150" r="30" fill="#ffd45c"/><g stroke="#ffe08a" stroke-width="3" stroke-linecap="round"><path d="M292 92v-13M333 109l9-9M350 150h13M251 109l-9-9M234 150h-13"/></g><g fill="#fff" opacity=".85"><path d="M226 56a13 13 0 0 1 24-6a10 10 0 0 1 16 8a8 8 0 0 1-2 15h-34a9 9 0 0 1-4-17z"/><path d="M150 44a9 9 0 0 1 17-3a7 7 0 0 1 9 11h-28a5 5 0 0 1 2-8z"/></g><path d="M180 36q6-6 11 0q6-6 11 0M205 24q4-4 8 0q4-4 8 0" fill="none" stroke="#12324f" stroke-width="2"/><path d="M0 180L70 138L130 172L205 128L285 182L345 150L400 176V230H0Z" fill="#2f6d73"/><path d="M0 205Q90 170 185 200T400 190V230H0Z" fill="#0c1628"/>`;
+const D=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f62b5"/><stop offset=".6" stop-color="#2f97dd"/><stop offset="1" stop-color="#bfe6fb"/></linearGradient></defs><rect width="400" height="230" fill="url(#sky)"/><circle cx="318" cy="88" r="40" fill="#fff3a6" opacity=".35"/><circle cx="318" cy="88" r="24" fill="#ffe14d"/><g stroke="#ffe14d" stroke-width="3" stroke-linecap="round"><path d="M318 52v-10M318 124v10M282 88h-10M354 88h10M293 63l-7-7M343 63l7-7M293 113l-7 7M343 113l7 7"/></g><g fill="#fff" opacity=".9"><path d="M200 66a13 13 0 0 1 24-6a10 10 0 0 1 16 8a8 8 0 0 1-2 15h-34a9 9 0 0 1-4-17z"/><path d="M352 142a9 9 0 0 1 17-3a7 7 0 0 1 9 11h-28a5 5 0 0 1 2-8z"/></g><path d="M0 180L70 138L130 172L205 128L285 182L345 150L400 176V230H0Z" fill="#2e7d4f"/><path d="M0 205Q90 170 185 200T400 190V230H0Z" fill="#0c1628"/>`;
+const r=render;render=function(){r();const h=new Date().getHours(),m=h>=5&&h<17;document.body.classList.toggle('morn',m&&V=='home');if(V!='home'||!m)return;const s=document.querySelector('#app svg.scene');if(s)s.innerHTML=h<12?M:D;document.querySelectorAll('#app .hm *').forEach(e=>{if(!e.children.length&&/^Good /.test(e.textContent))e.style.color='#ffe7b0'})}})();
+</script>
+<style>:root body .hm{position:relative}.wxb{position:absolute!important;z-index:5;top:calc(72px + env(safe-area-inset-top,0px));right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:3px}.wxb a{margin:0!important;text-shadow:0 1px 4px #000}.wx{padding:6px 12px;border:1px solid #ffffff55;border-radius:20px;background:#0006;color:#fff;font:600 13px system-ui}</style>
+<script>
+(function(){
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let city=get('wxCity',{n:'Karachi',la:24.86,lo:67.01}),wx=get('wxData',null),last=0;
+const kind=c=>c>=95?['Storm','storm']:(c>=71&&c<=77)||c==85||c==86?['Snow','snow']:(c>=51&&c<=67)||(c>=80&&c<=82)?['Rain','rain']:c==45||c==48?['Fog','fog']:c>=2?['Cloudy','cloud']:['Clear','clear'];
+const cloud=(x,y,s,f)=>`<path transform="translate(${x} ${y}) scale(${s})" fill="${f}" d="M0 30a13 13 0 0 1 24-6a10 10 0 0 1 16 8a8 8 0 0 1-2 15H4a9 9 0 0 1-4-17z"/>`;
+function art(k){if(k=='clear')return'';const g=k=='cloud'?'#e3e9f0':'#8d9bb0';
+ let h=`<rect width="400" height="230" fill="#33415a" opacity="${k=='cloud'?.18:.45}"/>`+cloud(235,30,1.9,g)+cloud(300,62,1.5,g)+cloud(150,8,1.2,g);
+ if(k=='rain'||k=='storm')for(let i=0;i<34;i++)h+=`<path d="M${(i*47)%400} ${60+(i*29)%110}l-5 13" stroke="#bfe0ff" stroke-width="1.8" opacity=".8"/>`;
+ if(k=='snow')for(let i=0;i<34;i++)h+=`<circle cx="${(i*47)%400}" cy="${50+(i*29)%125}" r="2" fill="#fff"/>`;
+ if(k=='storm')h+=`<path d="M292 88l-16 34h13l-9 30 30-40h-14l10-24z" fill="#ffe14d"/>`;
+ if(k=='fog')for(let y=70;y<180;y+=26)h+=`<rect x="-10" y="${y}" width="420" height="11" rx="6" fill="#dfe6ee" opacity=".35"/>`;
+ return h}
+function load(){if(Date.now()-last<60000||(wx&&wx.n==city.n&&Date.now()-wx.t<18e5))return;last=Date.now();const c=city;
+ fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c.la}&longitude=${c.lo}&current=temperature_2m,weather_code`).then(r=>r.json()).then(d=>{wx={n:c.n,t:Date.now(),temp:Math.round(d.current.temperature_2m),code:d.current.weather_code};put('wxData',wx);if(V=='home')render()}).catch(()=>{})}
+window.wxCity=()=>{const q=prompt('City name',city.n);if(!q)return;fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(q.trim())).then(r=>r.json()).then(d=>{const x=d.results&&d.results[0];if(!x)return toast('City not found');city={n:x.name,la:x.latitude,lo:x.longitude};put('wxCity',city);wx=null;last=0;render()}).catch(()=>toast('No internet'))};
+const r=render;render=function(){r();if(V!='home')return;load();const hm=document.querySelector('#app .hm'),s=hm&&hm.querySelector('svg.scene');if(!s)return;
+ const ok=wx&&wx.n==city.n&&Date.now()-wx.t<108e5,k=ok?kind(wx.code):null;if(k)s.insertAdjacentHTML('beforeend',art(k[1]));
+ const t=[...hm.querySelectorAll('*')].find(e=>!e.children.length&&e.textContent.includes('Compliance Department'));
+ if(t){const b=document.createElement('div');const x=document.createElement('button');x.className='wx';x.onclick=wxCity;x.textContent=(k?`${wx.temp}°C ${k[0]} · `:'Weather · ')+city.n;b.className='wxb';b.appendChild(x);if(k)b.insertAdjacentHTML('beforeend','<a href="https://open-meteo.com/" target="_blank" style="font-size:10px;color:#fff;opacity:.8;margin-left:8px">Open-Meteo.com</a>');hm.appendChild(b)}}
+})();
+</script>
+<style>
+body.th-morn{--tb:#06232a;--tc:#0e3a42;--ta:#3fd6b8}
+body.th-noon{--tb:#081e36;--tc:#10345a;--ta:#54b6ff}
+body.th-rain{--tb:#131a23;--tc:#232e3b;--ta:#9cc3e8}
+:root body[class*=th-]:not(.pp){background:var(--tb)!important}
+:root body[class*=th-]:not(.pp) :has(>.ses),:root body[class*=th-]:not(.pp) .nav{background:var(--tb)!important}
+:root body[class*=th-]:not(.pp) :is(.card,.kp,.kp div,.st3 div,.mn,.capc,.ses:not([onclick*="'sc'"])){background:var(--tc)!important}
+:root body[class*=th-]:not(.pp) :is(.ses[onclick*="'sc'"],.btn:not(.sec)){background:var(--ta)!important;color:#04151c!important}
+:root body[class*=th-]:not(.pp) .ses[onclick*="'sc'"] small{color:#04151c!important}
+:root body[class*=th-]:not(.pp) .nav button.on{background:var(--tc)!important;color:var(--ta)!important}
+</style>
+<script>
+(function(){const r=render;render=function(){r();const h=new Date().getHours();let c=h>=5&&h<12?'th-morn':h>=12&&h<17?'th-noon':'';
+ let w;try{w=JSON.parse(localStorage.getItem('wxData'))}catch(e){}
+ if(c&&w&&Date.now()-w.t<108e5&&(w.code==45||w.code==48||w.code>=51))c='th-rain';
+ document.body.classList.remove('th-morn','th-noon','th-rain');const l=[...document.querySelectorAll('#app *')].find(e=>!e.children.length&&e.textContent=='CAPA closure');if(l&&l.parentNode.parentNode)l.parentNode.parentNode.classList.add('capc');if(c&&V!='rep')document.body.classList.add(c)}})();
+</script>
 </body></html>

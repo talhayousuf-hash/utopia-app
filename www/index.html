@@ -679,3 +679,19 @@ body.fit #app .hm .wxb{top:8px!important;bottom:auto!important;right:64px!import
 body.fit #app .hm .wxb .wx{font-size:12px!important;padding:6px 10px!important;white-space:nowrap}
 body.fit #app .hm .wxb a{font-size:9px!important}
 </style>
+<style id="wx-big">
+body.fit #app .hm .wxb{top:58px!important;right:18px!important;bottom:auto!important;left:auto!important;align-items:flex-end!important;gap:0}
+body.fit #app .hm .wxb .wx{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:#fff!important;text-align:right;text-shadow:0 1px 8px #000a;line-height:1.1;white-space:nowrap}
+.wxb .wx b{display:block;font:300 44px system-ui,sans-serif}.wxb .wx span{display:block;font:600 13px system-ui,sans-serif}
+</style>
+<script>
+(()=>{function f(){const w=document.querySelector('#app .wxb .wx');if(!w||w.querySelector('b'))return;const m=w.textContent.match(/(-?\d+)\s*°C?\s*([^·]+)/);if(!m)return;w.innerHTML='<b>'+m[1]+'°</b><span>'+m[2].trim()+'</span>'}
+new MutationObserver(f).observe(document.getElementById('app'),{childList:true,subtree:true,characterData:true});f()})();
+</script>
+<style id="wx-small">
+body.fit #app .hm .wxb{top:62px!important;right:10px!important}
+body.fit #app .hm .wxb .wx{width:60px;height:52px;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.wxb .wx b{font:400 28px/1.1 system-ui,sans-serif!important}.wxb .wx span{font:600 11px/1.2 system-ui,sans-serif!important;white-space:normal;max-width:72px}
+body.fit #app .hm .wxb a{font-size:8px!important}
+@media (min-width:900px){body.fit #app .hm .wxb{top:62px!important}}
+</style>

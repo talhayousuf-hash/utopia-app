@@ -672,3 +672,10 @@ const h=Math.max(150,Math.min(380,Math.floor(n.getBoundingClientRect().top-(c.ge
 if(c.style.getPropertyValue('--ch')!=h+'px')c.style.setProperty('--ch',h+'px')})}
 new MutationObserver(fit).observe(document.getElementById('app'),{childList:true,subtree:true});addEventListener('resize',fit);addEventListener('load',fit);setTimeout(fit,600);fit()})();
 </script>
+<style id="fix-top-weather">
+:root:has(body.fit){padding-top:0!important}
+body.fit{padding-top:0!important;margin-top:0!important}
+body.fit #app .hm .wxb{top:8px!important;bottom:auto!important;right:64px!important}
+body.fit #app .hm .wxb .wx{font-size:12px!important;padding:6px 10px!important;white-space:nowrap}
+body.fit #app .hm .wxb a{font-size:9px!important}
+</style>

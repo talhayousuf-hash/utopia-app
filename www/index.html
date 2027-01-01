@@ -528,13 +528,29 @@ let q0=Promise.resolve();
 function push(){q0=q0.then(async()=>{const n=LN();if(!n)return;
 let p=await n.checkPermissions();if(p.display!='granted'&&L.length)p=await n.requestPermissions();if(p.display!='granted')return;
 const old=await n.getPending();if(old.notifications.length)await n.cancel({notifications:old.notifications.map(x=>({id:x.id}))});
-const list=L.filter(x=>!x.done).map(x=>({x,at:new Date(x.d+'T'+(x.h||'09:00'))})).filter(o=>o.at>new Date()).map(o=>({id:o.x.id%2147483647,title:'Today\u2019s activity: '+o.x.k,body:o.x.t+' \u00b7 '+o.x.s+' \u00b7 '+o.x.h,schedule:{at:o.at,allowWhileIdle:true}}));
+const list=L.filter(x=>!x.done).map(x=>({x,at:new Date(x.d+'T'+(x.h||'09:00'))})).filter(o=>o.at>new Date()).map(o=>({id:o.x.id%2147483647,title:'Today\u2019s activity: '+o.x.k,body:o.x.t+(o.x.u?' (by '+o.x.u+')':'')+' \u00b7 '+o.x.s+' \u00b7 '+o.x.h,schedule:{at:o.at,allowWhileIdle:true}}));
 if(list.length)await n.schedule({notifications:list})}).catch(e=>console.warn(e))}
-const save=()=>{try{localStorage.setItem('planData',JSON.stringify(L))}catch(e){}push()};
-push();
+let who=null,off=null,sent={},live=false;
+const cloud=()=>typeof CL!='undefined'&&CL&&typeof dbx!='undefined'&&dbx&&USER;
+const key=()=>typeof CL!='undefined'&&CL?'planData_'+(USER||''):'planData';
+const ref=id=>dbx.collection('plans').doc(USER+'_'+id);
+const own=x=>!x.u||x.u===USER;
+const fail=e=>{console.warn(e);if(typeof toast=='function')toast('Schedule sync error: '+(e.code||e.message))};
+const keep=()=>{try{localStorage.setItem(key(),JSON.stringify(L))}catch(e){}};
+function up(){if(!cloud()||!live)return;const now={};L.filter(own).forEach(x=>{if(!x.u)x.u=USER;const j=JSON.stringify(x);now[x.id]=j;if(sent[x.id]!==j)ref(x.id).set(Object.assign({},x)).catch(fail)});Object.keys(sent).forEach(id=>{if(!(id in now))ref(id).delete().catch(fail)});sent=now}
+const save=()=>{keep();up();push()};
+function redraw(){note();if(document.getElementById('pl')&&!document.querySelector('#pl input[name=t]').value)openPlan()}
+function watch(){if(typeof CL=='undefined'||!CL){return}const u=USER||'';if(u===who)return;who=u;if(off){off();off=null}sent={};live=false;
+let mine=[];try{mine=JSON.parse(localStorage.getItem(key()))||[];if(u&&!localStorage.getItem('planUp_'+u))mine=mine.concat(JSON.parse(localStorage.getItem('planData'))||[])}catch(e){}
+L=u?mine:[];note();if(!u){push();return}
+off=dbx.collection('plans').onSnapshot({includeMetadataChanges:true},s=>{if(u!==USER||(!live&&s.metadata&&s.metadata.fromCache))return;
+const got=[];s.forEach(d=>got.push(Object.assign({},d.data())));const first=!live;live=true;
+let extra=[];if(first){try{if(!localStorage.getItem('planUp_'+u)){extra=mine.filter(m=>(!m.u||m.u===u)&&!got.some(g=>g.id==m.id));localStorage.setItem('planUp_'+u,'1')}}catch(e){}}
+sent={};got.filter(own).forEach(x=>sent[x.id]=JSON.stringify(x));L=got.concat(extra);save();redraw()},e=>{who=null;fail(e)})}
+push();setInterval(watch,1500);
 const due=()=>L.filter(x=>!x.done&&x.d<=today()).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
 function note(){const n=document.getElementById('plr');if(!n)return;const q=due(),nx=q[0]||L.filter(x=>!x.done&&x.d>today()).sort((a,b)=>a.d.localeCompare(b.d))[0];
-n.innerHTML='<span style="font-size:22px">🔔</span><span><b>'+(q.length?(q.some(x=>x.d==today())?'Today\u2019s activity ('+q.filter(x=>x.d==today()).length+')':'Overdue activity ('+q.length+')'):'No activity today')+'</b><small>'+(nx?esc(nx.t)+' · '+esc(nx.s)+' · '+nx.d+' '+nx.h:'Add a new schedule')+'</small></span>'}
+n.innerHTML='<span style="font-size:22px">🔔</span><span><b>'+(q.length?(q.some(x=>x.d==today())?'Today\u2019s activity ('+q.filter(x=>x.d==today()).length+')':'Overdue activity ('+q.length+')'):'No activity today')+'</b><small>'+(nx?esc(nx.t)+(nx.u&&nx.u!==USER?' (by '+esc(nx.u)+')':'')+' \u00b7 '+esc(nx.s)+' · '+nx.d+' '+nx.h:'Add a new schedule')+'</small></span>'}
 window.planCard=()=>{const f=document.querySelector('#app button.ses');if(!f||document.querySelector('#app [onclick="openPlan()"]'))return;
 const all=document.querySelectorAll('#app button.ses'),c=f.cloneNode(true);c.setAttribute('onclick','openPlan()');
 c.querySelector('i').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg>';
@@ -546,7 +562,7 @@ const y=mon.getFullYear(),m=mon.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,
 for(let i=1;i<=n;i++){const d=iso(new Date(y,m,i)),a=L.find(x=>x.d==d&&!x.done);g+=`<button data-d="${d}" class="${d==sel?'s':d==today()?'t':''}">${i}<i style="background:${a?C[a.k]:'transparent'}"></i></button>`}
 const items=L.filter(x=>x.d==sel);
 p.innerHTML=`<div class="hd"><button data-a="x">← Back</button><h2>Plan &amp; Schedule</h2><span></span></div><div class="hd"><button data-a="p">‹</button><b>${mon.toLocaleString('en',{month:'long',year:'numeric'})}</b><button data-a="n">›</button></div><div class="gr">${g}</div>
-<h3>${sel}</h3>${items.map(x=>`<div class="it" style="--c:${C[x.k]}"><div><b>${x.done?'✅ ':''}${esc(x.t)}</b><small>${x.k} · ${esc(x.s)} · ${x.h}</small></div><button data-done="${x.id}">${x.done?'Undo':'Done'}</button><button data-del="${x.id}" aria-label="Delete">🗑</button></div>`).join('')||'<p>No activity on this day.</p>'}
+<h3>${sel}</h3>${items.map(x=>`<div class="it" style="--c:${C[x.k]}"><div><b>${x.done?'✅ ':''}${esc(x.t)}</b><small>${x.k} · ${esc(x.s)} · ${x.h}</small>${x.u?'<small>👤 Planned by '+esc(x.u)+'</small>':''}</div>${!x.u||x.u===USER?`<button data-done="${x.id}">${x.done?'Undo':'Done'}</button><button data-del="${x.id}" aria-label="Delete">🗑</button>`:''}</div>`).join('')||'<p>No activity on this day.</p>'}
 <form><select name="k" aria-label="Type">${Object.keys(C).map(k=>'<option>'+k+'</option>').join('')}</select><input name="t" placeholder="Activity name" required><input name="s" placeholder="Site / Department"><input name="h" type="time" value="10:00" aria-label="Time"><button class="go">+ Schedule on ${sel}</button></form>`;
 p.querySelector('form').onsubmit=e=>{e.preventDefault();const f=e.target.elements;L.push({id:Date.now(),d:sel,k:f.k.value,t:f.t.value,s:f.s.value||'—',h:f.h.value});save();openPlan();note()};
 p.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;

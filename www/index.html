@@ -246,13 +246,13 @@ let LBLS={std100:{rows:[]},mig:{rows:[]}};
 try{const x=JSON.parse(localStorage.getItem('uic_lbl2'));if(x)LBLS=x}catch(e){}
 const lblKeep=()=>{try{localStorage.setItem('uic_lbl2',JSON.stringify(LBLS))}catch(e){}};
 const lblKey=n=>String(n||'').trim().toUpperCase();
-const lblFind=n=>{for(const k in LT2){const r=LBLS[k].rows.find(r=>lblKey(r.no)==lblKey(n));if(r)return{list:LT2[k],f:r.f}}};
-const lblExpired=d=>d.f.some(([h,v])=>{const m=/valid ?until/i.test(h)&&v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);return !!m&&new Date(+m[3],m[2]-1,+m[1],23,59,59)<new Date()});
+const lblFind=n=>{for(const k in LT2){const r=LBLS[k].rows.find(r=>lblKey(r.no)==lblKey(n));if(r)return{list:LT2[k],f:r.f.map(([h,v])=>({h,v}))}}};
+const lblExpired=d=>d.f.some(({h,v})=>{const m=/valid ?until/i.test(h)&&v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/);return !!m&&new Date(+m[3],m[2]-1,+m[1],23,59,59)<new Date()});
 function lblInfo(a){if(!a.lbl)return '';const d=a.ld;if(!d)return '<p class="m">This number is not in either label list.</p>';
-return `<p><b>${d.list}</b></p>`+(lblExpired(d)?'<p style="color:#ef4444"><b>Expired: valid until date has passed</b></p>':'')+d.f.map(([h,v])=>`<p><b>${esc(h)}</b><br>${esc(v)}</p>`).join('')}
+return `<p><b>${d.list}</b></p>`+(lblExpired(d)?'<p style="color:#ef4444"><b>Expired: valid until date has passed</b></p>':'')+d.f.map(({h,v})=>`<p><b>${esc(h)}</b><br>${esc(v)}</p>`).join('')}
 function lblFill(el,i){const a=F.items[i],d=lblFind(el.value);a.lbl=el.value;if(d)a.ld=d;else delete a.ld;el.closest('.card').querySelector('.lbld').innerHTML=lblInfo(a)}
 const lblBox=(a,i)=>`<label>Label number<input data-k="lbl" data-i="${i}" value="${esc(a.lbl||'')}" placeholder="e.g. 2026OK2381" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" oninput="lblFill(this,${i})"></label><div class="lbld">${lblInfo(a)}</div><div class="np"><button type="button" class="btn sm sec" onclick="lblOpen(F.items[${i}].lbl)">Check on OEKO-TEX website</button></div>`;
-const lblRows=a=>a.lbl?[['Label number',a.lbl],...(a.ld?[['Label list',a.ld.list],...a.ld.f]:[])]:[];
+const lblRows=a=>a.lbl?[['Label number',a.lbl],...(a.ld?[['Label list',a.ld.list],...a.ld.f.map(x=>[x.h,x.v])]:[])]:[];
 const lblList=()=>head('Label List Update','sc')+`<div class="card"><label>Choose Excel file (.xlsx)<input type="file" accept=".xlsx" onchange="lblUpload(this)"></label><p class="m">One sheet for both lists. "Label Type" (STANDARD 100 or MIG) and "Label Number" are required. A new file replaces both lists.</p></div>`+Object.entries(LT2).map(([k,n])=>{const L=LBLS[k];return `<div class="card"><h3>${n}</h3><p class="m">${L.rows.length} in list${L.at?' · updated '+esc(L.at):''}</p>${L.rows.length?`<details><summary>View numbers</summary>${L.rows.map(r=>`<p>${esc(r.no)}</p>`).join('')}</details>`:''}</div>`}).join('');
 const lblCell=v=>v instanceof Date?[v.getUTCDate(),v.getUTCMonth()+1].map(x=>String(x).padStart(2,'0')).join('-')+'-'+v.getUTCFullYear():String(v??'').trim();
 async function lblUpload(el){const file=el.files[0];if(!file)return;try{
